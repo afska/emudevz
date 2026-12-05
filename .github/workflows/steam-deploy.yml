@@ -58,6 +58,8 @@ jobs:
         run: echo HOME=/root >> "$GITHUB_ENV"
 
       - name: Build (Windows)
+        env:
+          NODE_OPTIONS: '--max-old-space-size=4096'
         run: npm run steam:build:win
 
       - name: Upload artifact (win-unpacked)
@@ -100,6 +102,8 @@ jobs:
           npm run package
 
       - name: Build (Linux)
+        env:
+          NODE_OPTIONS: '--max-old-space-size=4096'
         run: npm run steam:build:linux
 
       - name: Upload artifact (linux-unpacked)
@@ -142,6 +146,8 @@ jobs:
           npm run package
 
       - name: Build (macOS)
+        env:
+          NODE_OPTIONS: '--max-old-space-size=4096'
         run: npm run steam:build:mac
 
       - name: Upload artifact (mac-arm64)

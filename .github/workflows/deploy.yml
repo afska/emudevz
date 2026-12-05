@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '20.20.2'
           cache: 'npm'
 
       - name: Install dependencies
@@ -52,5 +52,7 @@ jobs:
           git config user.email "${{ github.actor }}@users.noreply.github.com"
 
       - name: Run deploy script
+        env:
+          NODE_OPTIONS: '--max-old-space-size=4096'
         run: |
           bash ./scripts/deploy.sh "x-access-token" "${{ secrets.GITHUB_TOKEN }}" "${{ github.repository_owner }}" "emudevz"
