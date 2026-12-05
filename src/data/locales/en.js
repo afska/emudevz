@@ -382,6 +382,7 @@ export default {
 	theme_toasts_title: "Toasts",
 	toggle_markdown_edit: "Toggle Markdown edit",
 	unlocks: "Unlocks",
+	unpin: "Unpin",
 	up: "Up",
 	using_bugged_emulator: "Using BrokenNEEES ❌",
 	using_default_emulator: "Using BrokenNEEES ⚠️",

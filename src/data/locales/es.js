@@ -400,6 +400,7 @@ export default {
 	theme_toasts_title: "Notificaciones",
 	toggle_markdown_edit: "Alternar edición de Markdown",
 	unlocks: "Desbloquea",
+	unpin: "Desfijar",
 	up: "Arriba",
 	using_bugged_emulator: "Usando BrokenNEEES ❌",
 	using_default_emulator: "Usando BrokenNEEES ⚠️",

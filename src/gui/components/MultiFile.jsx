@@ -1,6 +1,11 @@
 import React, { PureComponent } from "react";
 import $path from "path-browserify-esm";
-import { FaChevronLeft, FaChevronRight, FaSearch } from "react-icons/fa";
+import {
+	FaArrowAltCircleRight,
+	FaChevronLeft,
+	FaChevronRight,
+	FaSearch,
+} from "react-icons/fa";
 import { connect } from "react-redux";
 import classNames from "classnames";
 import _ from "lodash";
@@ -19,6 +24,7 @@ import FileSearch from "./widgets/FileSearch";
 import HorizontalDragList from "./widgets/HorizontalDragList";
 import IconButton from "./widgets/IconButton";
 import Tab from "./widgets/Tab";
+import Tooltip from "./widgets/Tooltip";
 import styles from "./MultiFile.module.css";
 
 const DELTA_SCROLL = 150;
@@ -270,7 +276,26 @@ class MultiFile extends PureComponent {
 	_renderPinnedFile(filePath, Component, ref) {
 		const { props } = this._getFileArgsAndProps(filePath, Component);
 
-		return <Component ref={ref} {...props} />;
+		return (
+			<>
+				<Tooltip title={locales.get("unpin")}>
+					<button
+						type="button"
+						className={styles.unpinButton}
+						onClick={() => this._unpinFile(filePath)}
+					>
+						<FaArrowAltCircleRight />
+					</button>
+				</Tooltip>
+				<Component ref={ref} {...props} />
+			</>
+		);
+	}
+
+	_unpinFile(filePath) {
+		bus.emit("unpin", { changeFocus: false });
+		this.props.openFile(filePath);
+		setTimeout(() => this._level.focusMultiFileEditor());
 	}
 
 	_renderTabbedFile(filePath, Component, customArgs) {

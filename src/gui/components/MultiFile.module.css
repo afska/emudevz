@@ -103,3 +103,20 @@
 .tabButton {
 	margin-left: 8px;
 }
+
+.unpinButton {
+	z-index: 10;
+	position: absolute;
+	right: 32px;
+	top: 8px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--icon-button, #ffffff);
+	cursor: pointer;
+	margin-right: 5px;
+}
+
+.unpinButton:hover {
+	color: var(--icon-button-hover, #466a8e);
+}
